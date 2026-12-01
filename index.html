@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>area</title>
+
+    <style>
+        body {
+            display: grid;
+
+            grid-template-columns: 1fr 5fr 1fr;
+            grid-template-rows: 100px 300px 200px;
+            grid-template-areas:
+                "header header header"
+                "aside main ads"
+                "footer footer footer";
+
+            gap: 40px;
+        }
+
+        /* 
+            shift + 2 (2 on left side of keyboard) => @ 
+        */
+        header {
+            background-color: blue;
+            grid-area: header;
+        }
+
+        main {
+            background-color: red;
+            grid-area: main;
+        }
+
+        footer {
+            background-color: yellow;
+            grid-area: footer;
+        }
+
+        aside {
+            background-color: orange;
+            grid-area: aside;
+            /* width: 100px; */
+        }
+
+        .ads {
+            /* display: none; */
+            background-color: brown;
+            grid-area: ads;
+        }
+
+
+        /* الشرط
+            اذا أصبح عرض الشاشة أقل أو يساوي 500بكسل.. أفعل ما يلي
+        */
+        @media(max-width: 500px) {
+            body {
+                grid-template-areas:
+                    "header header header"
+                    "aside main main"
+                    "footer footer footer";
+            }
+
+            .ads {
+                display: none;
+            }
+        }
+
+        @media(max-width: 300px) {
+            body {
+                grid-template-areas:
+                    "header header header"
+                    "main main main"
+                    "footer footer footer";
+            }
+
+            aside {
+                display: none;
+            }
+
+            /*
+                احذف الـ 
+                aside 
+                كما حذفنا الـ
+                ads
+            */
+        }
+
+        /* 
+                التعديل على 1
+                grid template areas.. 
+                delete ads واضافة main 
+            
+
+                2 إخفاء ads
+
+                
+            */
+    </style>
+
+</head>
+
+<body>
+    <header>
+        <nav>
+            header + nav
+        </nav>
+    </header>
+
+    <div class="ads">
+        ads
+    </div>
+
+
+    <aside>
+        side bar
+    </aside>
+
+    <main>
+        main
+    </main>
+
+
+    <footer>
+        footer
+    </footer>
+
+
+
+</body>
+
+</html>
