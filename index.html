@@ -3,131 +3,253 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>area</title>
-
+    <title>SOMEONE CV</title>
+    <p>THIS IS JUST A SIMPLE CV</p>
     <style>
-        body {
-            display: grid;
-
-            grid-template-columns: 1fr 5fr 1fr;
-            grid-template-rows: 100px 300px 200px;
-            grid-template-areas:
-                "header header header"
-                "aside main ads"
-                "footer footer footer";
-
-            gap: 40px;
-        }
-
-        /* 
-            shift + 2 (2 on left side of keyboard) => @ 
-        */
-        header {
-            background-color: blue;
-            grid-area: header;
-        }
-
-        main {
+        #summary {
             background-color: red;
-            grid-area: main;
         }
 
-        footer {
-            background-color: yellow;
-            grid-area: footer;
-        }
+        nav {
+            background-color: #222;
+            height: 70px;
 
-        aside {
-            background-color: orange;
-            grid-area: aside;
-            /* width: 100px; */
-        }
-
-        .ads {
-            /* display: none; */
-            background-color: brown;
-            grid-area: ads;
-        }
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0px 15px;
 
 
-        /* الشرط
-            اذا أصبح عرض الشاشة أقل أو يساوي 500بكسل.. أفعل ما يلي
-        */
-        @media(max-width: 500px) {
-            body {
-                grid-template-areas:
-                    "header header header"
-                    "aside main main"
-                    "footer footer footer";
-            }
 
-            .ads {
-                display: none;
-            }
-        }
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
 
-        @media(max-width: 300px) {
-            body {
-                grid-template-areas:
-                    "header header header"
-                    "main main main"
-                    "footer footer footer";
-            }
-
-            aside {
-                display: none;
-            }
-
-            /*
-                احذف الـ 
-                aside 
-                كما حذفنا الـ
-                ads
-            */
-        }
-
-        /* 
-                التعديل على 1
-                grid template areas.. 
-                delete ads واضافة main 
+            box-sizing: border-box;
+            /* 
+            padding: 60px 
+            width = 100% + 60px right + 60px left = total = 100% + 120px 
             
-
-                2 إخفاء ads
-
-                
+            after box-sizing is border-box 
+            padding: 60px
+            width = 100% 
             */
+
+        }
+
+        .logo img {
+            height: 50px;
+        }
+
+        .links a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .links {
+            /* display: flex; */
+            display: flex;
+            gap: 15px;
+            /* align-items: center; */
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+            /* text-decoration: solid; */
+            font-style: italic;
+            color: red;
+            background-color: white;
+            font-size: 20px;
+        }
     </style>
 
 </head>
 
 <body>
+
     <header>
-        <nav>
-            header + nav
-        </nav>
+        <div class="nav">
+            <div class="logo">
+                <h1>MALEK ALDAAS</h1>
+            </div>
+            <div class="links">
+                <ul>
+                    <li><a href="#summary">Summary </a></li>
+                    <li><a href="#tech-skills">Technical Skills </a></li>
+                    <li><a href="#work-exp">Work Experience </a></li>
+                    <li><a href="projects">Projects </a></li>
+                    <li><a href="#summary">Summary </a></li>
+                    <li><a href="#summary">Summary </a></li>
+                    <li><a href="#summary">Summary </a></li>
+                </ul>
+            </div>
+
+        </div>
+
     </header>
 
-    <div class="ads">
-        ads
-    </div>
+    <hr>
 
+    <section id="summary">
+        <h2>SUMMARY</h2>
+        <p>Backend Developer with experience in Python, Django, and FastAPI, focusing on data analysis, system
+            validation, and backend development.</p>
+    </section>
 
-    <aside>
-        side bar
-    </aside>
+    <hr>
 
-    <main>
-        main
-    </main>
+    <section id="tech-skills">
+        <h2>TECHNICAL SKILLS</h2>
+        <ul>
+            <li><strong>Languages:</strong> Python, Modern C++, JavaScript, Bash, SQL</li>
+            <li><strong>Web &amp; Backend:</strong> Django, Django REST Framework, GraphQL (Graphene-Django), FastAPI,
+                HTML, CSS</li>
+            <li><strong>Data &amp; ETL:</strong> ETL Pipelines, Apache Airflow (DAGs)</li>
+            <li><strong>Tools &amp; DevOps:</strong> Git, Linux System Administration, CMake, Docker</li>
+            <li><strong>Core Concepts:</strong> Data Structures &amp; Algorithms, Problem Solving, OOP, Design Patterns
+            </li>
+        </ul>
+    </section>
 
+    <hr>
+
+    <section id="work-exp">
+        <h2>WORK EXPERIENCE</h2>
+        <article>
+            <h3>BACKEND DEVELOPER | SCASE</h3>
+            <p>Syria Latakia | Jul 2025 - Present</p>
+            <ul>
+                <li>Developed backend services using Django REST Framework and FastAPI for internal tools and data
+                    workflows.</li>
+                <li>Built Python-based analysis and validation tools to evaluate algorithm performance and detect system
+                    inconsistencies.</li>
+                <li>Contributed to algorithm development through debugging, data inspection, and real-world validation.
+                </li>
+                <li>Performed pre-deployment testing and validation to ensure system reliability.</li>
+                <li>Reviewed and debugged ETL DAGs to ensure pipeline correctness and data integrity.</li>
+            </ul>
+        </article>
+    </section>
+
+    <hr>
+
+    <section class="projects">
+        <h2>PROJECTS</h2>
+
+        <article>
+            <h3>TRANSMIT-API (<a href="https://github.com/MalekAldaas">GitHub</a>)</h3>
+            <p>A backend API for managing intercity transportation operations, including trip scheduling, vehicle
+                tracking, and passenger bookings. Supports role-based access for Managers, Organizers, Drivers, and
+                Customers, each with specific capabilities. Built with GraphQL for efficient and flexible client-side
+                data queries.</p>
+            <p><strong>Utilized:</strong> Django, Graphene-Django, Django REST Framework, Djoser, Simple JWT, Python</p>
+        </article>
+
+        <article>
+            <h3>E-COMMERCE-API (<a href="https://github.com/MalekAldaas">GitHub</a>)</h3>
+            <p>E-commerce-api is a RESTful API built using Django and Django REST Framework, consisting of user roles
+                such as manager, customer, and delivery crew. It includes menu browsing, order placement, cart handling,
+                and role-based access control with pagination, filtering, and throttling.</p>
+            <p><strong>Utilized:</strong> Python, Django, Django REST Framework, SQLite, Djoser, OOP, REST APIs,
+                Insomnia Testing</p>
+        </article>
+
+        <article>
+            <h3>PC CONTROLLER (<a href="https://github.com/MalekAldaas">GitHub</a>)</h3>
+            <p>PC control application where a Python client sends TCP commands to a modern C++ server. The server
+                processes requests to execute various actions such as launching applications, adjusting volume, and
+                retrieving system information using a command design pattern and multithreading.</p>
+            <p><strong>Utilized:</strong> Modern C++, CMake, Git, Multithreading, TCP Programming, Linux Commands,
+                Python, OOP, Design Patterns</p>
+        </article>
+
+        <article>
+            <h3>ASK-FM CLONE (<a href="https://github.com/MalekAldaas">GitHub</a>)</h3>
+            <p>The ASK-FM Clone is a C++ file-based console app where users can ask and answer questions anonymously. It
+                allows profile creation and interaction through posting and commenting. The system is designed for
+                efficient and organized use.</p>
+            <p><strong>Utilized:</strong> C++, makefile, OOP, file-based console application.</p>
+        </article>
+
+        <article>
+            <h3>SHORTCUTS BASH SCRIPTS (<a href="https://github.com/MalekAldaas">GitHub</a>)</h3>
+            <p>A minimal Bash-based keyboard launcher built with rofi, sxhkd, and systemd --user, enabling fast
+                execution of custom shortcuts, web searches, command autocompletion, and screenshots via simple
+                keybindings.</p>
+            <p><strong>Utilized:</strong> Bash, rofi, sxhkd, xdotool, systemd, Ubuntu desktop utilities</p>
+        </article>
+    </section>
+
+    <hr>
+
+    <section class="section-sumarry" id="summary">
+        <h2>EDUCATION</h2>
+        <article>
+            <h3>BACHELOR DEGREE | COMPUTER ENGINEERING | LATAKIA UNIVERSITY</h3>
+            <p>Syria Latakia | 2025</p>
+        </article>
+    </section>
+
+    <hr>
+
+    <section>
+        <h2>ACTIVITIES &amp; VOLUNTEERING</h2>
+
+        <article>
+            <h3>COMPETITIVE PROGRAMMING</h3>
+            <p>2020-2024</p>
+            <ul>
+                <li>Participated in Syrian Collegiate Programming Contest in 2020, 2021, 2023 and 2024. ICPCID.</li>
+                <li>Max rating on codeforces 1550 with 1500+ problems.</li>
+            </ul>
+        </article>
+
+        <article>
+            <h3>INFORMATICS OLYMPIAD COACH | DISTINCTION AND CREATIVITY AGENCY</h3>
+            <p>2021-2023</p>
+            <ul>
+                <li>Trained children aged 12 to 17 in computer programming and problem-solving using C++.</li>
+                <li>Enhanced trainees' logical, algorithmic, and problem-solving skills.</li>
+                <li>Monitored and tracked trainees' development and improvement throughout the course.</li>
+            </ul>
+        </article>
+    </section>
+
+    <hr>
+
+    <section>
+        <h2>LANGUAGES</h2>
+        <ul>
+            <li><strong>ARABIC:</strong> MOTHER TONGUE</li>
+            <li><strong>ENGLISH:</strong> C1</li>
+        </ul>
+    </section>
+
+    <hr>
 
     <footer>
-        footer
+        <p class="contact-number"> (+963) 985-512-325 </p>
+        <p class="contact-location"> Latakia - Syria </p>
+        <ul>
+            <li><a href="mailto:malek.a.adaas@gmail.com">Malek Aldaas - Email </a></li>
+            <li><a href="https://wa.me/963947447401?text=مرحبا أود أن تصنع لي موقع الكتروني" target="_blank"> WhatsApp
+                </a></li>
+            <li><a href="https://codeforces.com/profile/MalekAldaas" target="_blank"> Codeforces </a></li>
+
+            <li> <a href="https://www.google.com"> Google </a> </li>
+        </ul>
+
     </footer>
-
-
 
 </body>
 
 </html>
+
+
+<!-- 
+div = section 
+section: 2017 
+Div: 1997
+
+-->
